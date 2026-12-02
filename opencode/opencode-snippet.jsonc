@@ -1,0 +1,5 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Loads the czx reminder into every session. Path is resolved from your home directory.
+  "instructions": ["~/.config/opencode/czx-bootstrap.md"]
+}

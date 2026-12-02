@@ -1,0 +1,212 @@
+[
+  {
+    "id": "p1",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "my deploy keeps failing on the build step and i have no idea why, logs are in ~/proj/ci.log"
+  },
+  {
+    "id": "p2",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "can we add dark mode to the settings page? the app is in src/app, react + tailwind"
+  },
+  {
+    "id": "p3",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "direct",
+    "query": "can you look over my changes on the feature/billing branch before i merge, mostly the invoice rounding part"
+  },
+  {
+    "id": "p4",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "i wanna build a habit tracker app, not sure where to start"
+  },
+  {
+    "id": "p5",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "direct",
+    "query": "rename getUser to fetchUser everywhere in the repo"
+  },
+  {
+    "id": "p6",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "tests pass on my laptop but fail in github actions, only the one that touches the db"
+  },
+  {
+    "id": "p7",
+    "split": "val",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "this function takes 3 seconds per call and its called in a loop, src/reports/build.py"
+  },
+  {
+    "id": "p8",
+    "split": "val",
+    "should_trigger": true,
+    "kind": "direct",
+    "query": "plan out the migration from express to fastify, we have about 40 routes"
+  },
+  {
+    "id": "p9",
+    "split": "val",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "which should i use for a small side project, sqlite or postgres?"
+  },
+  {
+    "id": "p10",
+    "split": "val",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "ok i have to stop for today, can you write up where we are so i can pick this up in a fresh session tomorrow"
+  },
+  {
+    "id": "n1",
+    "split": "train",
+    "should_trigger": false,
+    "kind": "unrelated",
+    "query": "write a birthday message for my coworker Dana, she's into hiking"
+  },
+  {
+    "id": "n2",
+    "split": "train",
+    "should_trigger": false,
+    "kind": "unrelated",
+    "query": "what should i cook tonight, i have chicken, rice and some spinach"
+  },
+  {
+    "id": "n3",
+    "split": "train",
+    "should_trigger": false,
+    "kind": "near-miss",
+    "query": "write a short poem about debugging at 3am"
+  },
+  {
+    "id": "n4",
+    "split": "train",
+    "should_trigger": false,
+    "kind": "near-miss",
+    "query": "draft a linkedin post announcing that our engineering team hired two new people"
+  },
+  {
+    "id": "n5",
+    "split": "train",
+    "should_trigger": false,
+    "kind": "unrelated",
+    "query": "translate this to spanish for my landlord: the heater has been broken since monday"
+  },
+  {
+    "id": "n6",
+    "split": "train",
+    "should_trigger": false,
+    "kind": "near-miss",
+    "query": "make a slide deck for the q3 engineering all-hands, 8 slides, mostly highlights and thank yous"
+  },
+  {
+    "id": "n7",
+    "split": "val",
+    "should_trigger": false,
+    "kind": "unrelated",
+    "query": "explain the main causes of the french revolution in a few paragraphs"
+  },
+  {
+    "id": "n8",
+    "split": "val",
+    "should_trigger": false,
+    "kind": "unrelated",
+    "query": "help me plan a 3 day weekend trip to cebu on a budget"
+  },
+  {
+    "id": "n9",
+    "split": "val",
+    "should_trigger": false,
+    "kind": "near-miss",
+    "query": "write a cover letter for a software engineer job, i have 2 years of experience in retail and a bootcamp certificate"
+  },
+  {
+    "id": "n10",
+    "split": "val",
+    "should_trigger": false,
+    "kind": "near-miss",
+    "query": "what's a good name for a coffee shop that also sells used programming books"
+  },
+  {
+    "id": "p11",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "can you throw together something i can click through to see if this checkout state logic holds up before we build the real thing"
+  },
+  {
+    "id": "p12",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "direct",
+    "query": "write the PR description for the changes on this branch"
+  },
+  {
+    "id": "p15",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "go through the open issues labelled needs-triage and tell me which ones an agent could pick up"
+  },
+  {
+    "id": "n11",
+    "split": "train",
+    "should_trigger": false,
+    "kind": "near-miss",
+    "query": "write a launch announcement post for our new product, make it punchy, it will go on the company blog"
+  },
+  {
+    "id": "p13",
+    "split": "val",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "i need stripe keys and github secrets set up for this repo and the dashboard is confusing, can you make this less painful"
+  },
+  {
+    "id": "p14",
+    "split": "val",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "our CLAUDE.md has grown huge and the agent keeps ignoring half of it. tighten it up"
+  },
+  {
+    "id": "n12",
+    "split": "val",
+    "should_trigger": false,
+    "kind": "near-miss",
+    "query": "help me work out a monthly budget, ask me for my numbers one category at a time"
+  },
+  {
+    "id": "n13",
+    "split": "val",
+    "should_trigger": false,
+    "kind": "unrelated",
+    "query": "make me a four week study plan to learn conversational Spanish"
+  },
+  {
+    "id": "p16",
+    "split": "train",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "get codex to look over this diff in another pane while i keep going here"
+  },
+  {
+    "id": "p17",
+    "split": "val",
+    "should_trigger": true,
+    "kind": "indirect",
+    "query": "these three tickets are independent, spin up a separate agent for each one in herdr and merge the results"
+  }
+]
