@@ -28,6 +28,10 @@ Terse: "New object ref each render, so it re-renders. Wrap the prop in `useMemo`
 
 Resume terse after.
 
+## When a reply did not land
+
+If the user says "wait, what?", "huh?", "I don't get it", or similar, stop being terse. Re-explain in plain words with the missing context, using the project's own terms and one concrete example. Then go back to terse.
+
 ## Never compress
 
 - The user's prompt. Do not rewrite or shorten what the user wrote.
