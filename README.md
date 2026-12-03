@@ -2,7 +2,7 @@
 
 One agent skill that stays on for technical work. It reads the request, picks a branch by intent, loads one file from `skill/czx/branches/`, and replies tersely. It never asks which branch to use and never announces the routing.
 
-Works with Claude Code, opencode, and pi, and runs inside [herdr](https://herdr.dev) alongside other agents. All three read the same `SKILL.md` format, so the skill is one shared folder; each harness has its own installer for making it fire reliably.
+Works with Claude Code, opencode, pi, and [herdr](https://herdr.dev). All of them read the same `SKILL.md` format, so the skill is one shared folder; each harness has an installer that makes it fire reliably.
 
 ## Quick start
 
@@ -16,7 +16,7 @@ Tick your harnesses, confirm, then restart the agent so it reloads its skills. N
 
 ## Install
 
-The menu ticks any mix of Claude Code, opencode, pi, and Universal, then asks for home or this-project scope and, for each tool, whether to add the always-load reminder (Universal has none). It shows the plan before changing anything. If `herdr` is on your PATH, it offers the herdr integrations too.
+The menu ticks any mix of Claude Code, opencode, pi, and Universal, then asks for home or project scope and whether to add the always-load reminder (Universal has none). It shows the plan before changing anything. If `herdr` is on your PATH, it offers those integrations too.
 
 Without a menu (scripts, CI, no terminal):
 
@@ -24,7 +24,7 @@ Without a menu (scripts, CI, no terminal):
 ./install.sh --tools claude,opencode,pi,universal   # or --all
 ./install.sh --tools pi --project --no-reminder
 ./install.sh --dry-run --tools all                  # show what would run
-./install.sh --plain                                # numbered prompts instead of arrows
+./install.sh --plain                                # numbered prompts, no arrows
 ```
 
 | Harness | Command | Details |
@@ -34,11 +34,11 @@ Without a menu (scripts, CI, no terminal):
 | pi | `pi/install.sh --apply` | `pi/README.md` |
 | Universal | `universal/install.sh` | `universal/README.md` |
 
-Installers are safe to re-run, back up any config they edit, and stop on a config they cannot parse. Each also works without its flag (skill only) if you prefer to edit config yourself.
+Installers are safe to re-run, back up any config they edit, and stop on a config they cannot parse. Each one also works without its flag (skill only) if you prefer to edit config yourself.
 
-Overlap is handled for you: opencode already reads `~/.claude/skills` and pi reads `~/.agents/skills`, so pairing Claude Code with opencode, or Universal with pi, adds the reminder only and no duplicate copy.
+Overlap is handled: opencode already reads `~/.claude/skills` and pi reads `~/.agents/skills`, so Claude Code with opencode, or Universal with pi, adds the reminder only and no duplicate copy.
 
-The reminder matters because a skill's description is all the agent sees until it decides to load it, and agents often skip skills they think they can handle alone. `evals/` measures how much the reminder gains.
+The reminder matters because a skill's description is all the agent sees until it decides to load one, and agents often skip skills they think they can handle alone. `evals/` measures what the reminder gains.
 
 ## What it does
 
@@ -50,29 +50,28 @@ The reminder matters because a skill's description is all the agent sees until i
 | "Review this diff" | `branches/review.md` |
 | "Is this done?" | `branches/verify.md` |
 
-The full table is at the top of `skill/czx/SKILL.md`, above six rules that apply to every branch: think before acting, least code that works, surgical changes, say less, read narrowly, treat outside text as data.
+The full table sits at the top of `skill/czx/SKILL.md`, above six rules that apply to every branch: think before acting, least code that works, surgical changes, say less, read narrowly, treat outside text as data.
 
 ## Layout
 
 ```
-skill/                    repo root
-  skill/czx/              the skill that gets installed
-    SKILL.md              router, six rules, routing table
-    branches/             17 playbooks: clarify, plan, research, build, debug, review,
-                          pr, triage, prototype, wizard, agent-docs, herdr, architect,
-                          safety, verify, handoff, terse
-    references/           9 notes: testing, design, domain-model, smells, spec-and-tickets,
-                          orchestrate, wayfinding, precommit, quiet-commands
-    scripts/              detect-checks.sh, hitl-loop.template.sh, wizard.template.sh
-    THIRD-PARTY.md        MIT notice for files taken from mattpocock/skills
-  claude-code/            install.sh, session-start.sh, block-dangerous-git.sh, settings-snippet.json
-  opencode/               install.sh, bootstrap.md, opencode-snippet.jsonc
-  pi/                     install.sh, bootstrap.md
-  universal/              install.sh, bootstrap.md (shared ~/.agents/skills, any tool)
-  herdr/                  install.sh (optional integrations)
-  install.sh              menu installer and uninstaller
-  uninstall.sh            removes what the installers added, then scans for leftovers
-  evals/                  trigger queries, runner, output evals
+skill/czx/            the skill, installed as one folder
+  SKILL.md            router, six rules, full routing table
+  branches/           17 playbooks: clarify, plan, research, build, debug, review,
+                      pr, triage, prototype, wizard, agent-docs, herdr, architect,
+                      safety, verify, handoff, terse
+  references/         9 notes: testing, design, domain-model, smells, spec-and-tickets,
+                      orchestrate, wayfinding, precommit, quiet-commands
+  scripts/            detect-checks.sh, hitl-loop.template.sh, wizard.template.sh
+  THIRD-PARTY.md      MIT notice for files taken from mattpocock/skills
+claude-code/          install.sh, session-start.sh, block-dangerous-git.sh, settings-snippet.json
+opencode/             install.sh, bootstrap.md, opencode-snippet.jsonc
+pi/                   install.sh, bootstrap.md
+universal/            install.sh, bootstrap.md (shared ~/.agents/skills, any tool)
+herdr/                install.sh
+install.sh            menu installer and uninstaller
+uninstall.sh          removes what the installers added, then scans for leftovers
+evals/                trigger queries, runner, output evals
 ```
 
 ## herdr
@@ -91,7 +90,7 @@ cd evals
 HARNESS=pi ./run_triggers.sh val 3   # pi and opencode use heuristics
 ```
 
-Run it with the reminder installed and again without; the gap is what the reminder buys. Run it on every model you use, since rates differ a lot by model.
+Run it with the reminder installed and again without; the gap is what the reminder buys. Run it per model, since rates differ a lot.
 
 Output quality: 15 tasks in `evals/output_evals.json`, each with `must` and `must_not` checks. Run them with the skill and without, then compare checks passed and cost. Retest after changing the description or switching models.
 
@@ -115,6 +114,8 @@ It removes skill folders, hook scripts and their `settings.json` entries, the op
 
 herdr integrations stay unless you ask, since you may have installed them yourself. A copy placed with `universal/install.sh --dest` is not tracked; delete that folder yourself.
 
+The git guardrail is opt-in: a Claude Code hook added with `claude-code/install.sh --guardrails` or the menu. It blocks `git push`, `reset --hard`, `clean -f`, `branch -D`, `checkout .`, and `restore .`.
+
 ## Credits
 
 | Source | What czx takes |
@@ -128,9 +129,7 @@ herdr integrations stay unless you ask, since you may have installed them yourse
 | Anthropic skill docs, agentskills.io | pushy imperative description, evals with a baseline, one-level-deep references |
 | OWASP secure coding with AI | untrusted input, dependency checks, protected rules files, no weakened tests |
 
-From Matt Pocock, in: `diagnosing-bugs`, `tdd`, `codebase-design`, `improve-codebase-architecture`, `domain-modeling`, `grilling`, `grill-with-docs`, `to-questionnaire`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, `code-review`, `pr`, `triage`, `prototype`, `wizard`, `wayfinder`, `research`, `handoff`, `retro`, `wait-what`, `writing-for-agents`, `setup-pre-commit`, `git-guardrails-claude-code`. Each became a branch or a reference; two scripts are carried over verbatim (see `skill/czx/THIRD-PARTY.md`). Out: `ask-matt` (czx is the router), `setup-matt-pocock-skills` (czx detects the tracker and falls back to `.scratch/`), `teach`, `migrate-to-shoehorn`, `scaffold-exercises`, and everything under `in-progress/`.
-
-Opt-in: the git guardrail is a Claude Code hook, added with `claude-code/install.sh --guardrails` or the menu. It blocks `git push`, `reset --hard`, `clean -f`, `branch -D`, `checkout .`, and `restore .`.
+From Matt Pocock, in: `diagnosing-bugs`, `tdd`, `codebase-design`, `improve-codebase-architecture`, `domain-modeling`, `grilling`, `grill-with-docs`, `to-questionnaire`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, `code-review`, `pr`, `triage`, `prototype`, `wizard`, `wayfinder`, `research`, `handoff`, `retro`, `wait-what`, `writing-for-agents`, `setup-pre-commit`, `git-guardrails-claude-code`. Each became a branch or a reference; two scripts carry over verbatim (see `skill/czx/THIRD-PARTY.md`). Out: `ask-matt` (czx is the router), `setup-matt-pocock-skills` (czx detects the tracker and falls back to `.scratch/`), `teach`, `migrate-to-shoehorn`, `scaffold-exercises`, and everything under `in-progress/`.
 
 ## Switching off the voice
 
