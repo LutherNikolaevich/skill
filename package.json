@@ -1,0 +1,11 @@
+{
+  "name": "czx",
+  "version": "1.0.0",
+  "description": "One router skill that picks the right workflow from your prompt without being named. For pi, Claude Code, opencode, Hermes Agent, and any tool that reads Agent Skills.",
+  "license": "MIT",
+  "keywords": ["pi-package", "agent-skill", "skill", "router"],
+  "pi": {
+    "skills": ["./skill"]
+  },
+  "files": ["skill", "VERSION", "LICENSE", "README.md"]
+}

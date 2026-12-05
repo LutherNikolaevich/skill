@@ -1,0 +1,10 @@
+{
+  "name": "czx",
+  "displayName": "czx",
+  "version": "1.0.0",
+  "description": "One router skill that picks the right workflow (clarify, plan, build, debug, review, verify, and more) from your prompt without being named, and keeps replies short and exact.",
+  "author": { "name": "czx" },
+  "license": "MIT",
+  "keywords": ["skill", "router", "workflow", "debugging", "code-review", "planning"],
+  "skills": ["./skill"]
+}

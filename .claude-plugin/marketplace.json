@@ -1,0 +1,14 @@
+{
+  "name": "czx",
+  "owner": {
+    "name": "czx"
+  },
+  "description": "czx: a router skill for coding agents.",
+  "plugins": [
+    {
+      "name": "czx",
+      "source": "./",
+      "description": "Router skill with branches for clarify, plan, build, debug, review, verify, and more. Includes a session reminder so it loads without being named."
+    }
+  ]
+}

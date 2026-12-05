@@ -24,7 +24,8 @@ The runner needs `jq` and a CLI. It makes queries x runs model calls.
 - Claude Code (default): `HARNESS=claude ./run_triggers.sh val 3`. It reads the CLI's event stream for a `Skill` call naming czx. Checked against real output.
 - opencode: `HARNESS=opencode ./run_triggers.sh val 3`. Untested heuristic, because opencode was not available when this was written. If every query reports 0 triggers, run `DEBUG_RAW=1 HARNESS=opencode ./run_triggers.sh val` to see the raw output, then adjust `check_opencode()` in the script.
 - pi: `HARNESS=pi ./run_triggers.sh val 3`. Also an untested heuristic (it looks for pi reading `czx/SKILL.md`). Same `DEBUG_RAW=1` fix, in `check_pi()`. If it reports a trigger on every query, pi is probably echoing the skills list, so match the read tool call instead.
-- The skill must be installed first (see `../claude-code/`, `../opencode/`, or `../pi/`).
+- Hermes Agent has no runner here: its one-shot CLI output format is not documented well enough to parse. Check it by hand with the trigger queries.
+- The skill must be installed first (see `../claude-code/`, `../opencode/`, `../pi/`, or `../hermes/`).
 
 ## 2. Is the output better? (`output_evals.json`)
 
